@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CyberSnake 3D — 10 Niveles + Modo Infinito</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- HUD Superior -->
+  <header id="hud" class="hidden">
+    <div class="hud-card">
+      <span class="label">SECTOR</span>
+      <span id="hud-level" class="value">1 / 10</span>
+      <span id="hud-level-name" class="subvalue">Sector Inicial</span>
+    </div>
+
+    <div class="hud-card">
+      <span class="label">NÚCLEOS</span>
+      <span id="hud-orbs" class="value">0 / 5</span>
+      <div class="progress-bar"><div id="hud-progress"></div></div>
+    </div>
+
+    <div class="hud-card">
+      <span class="label">PUNTUACIÓN</span>
+      <span id="hud-score" class="value">0</span>
+    </div>
+
+    <div id="hud-powerup" class="hud-card powerup-card hidden">
+      <span class="label">POTENCIADOR</span>
+      <span id="hud-powerup-name" class="value">ESCUDO</span>
+      <div class="progress-bar"><div id="hud-powerup-bar"></div></div>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-pause" title="Pausar (P)">⏸</button>
+      <button id="btn-camera" title="Cambiar cámara (C)">🎥 Vista</button>
+      <button id="btn-sound" title="Silenciar/Activar sonido">🔊</button>
+      <button id="btn-menu" title="Selector de niveles">☰</button>
+    </div>
+  </header>
+
+  <!-- Pantalla Principal / Selector de Niveles -->
+  <section id="overlay-menu" class="overlay">
+    <div class="panel">
+      <h1>CYBERSNAKE <span class="accent">3D</span></h1>
+      <p class="subtitle">
+        Supera los 10 sectores cibernéticos y desbloquea el Modo Infinito.<br />
+        Controles: <strong>WASD / Flechas</strong> · Cámara: <strong>C</strong> · Pausa: <strong>P</strong>
+      </p>
+
+      <div class="level-grid" id="level-grid"></div>
+
+      <div class="powerup-legend">
+        <span>⏱ <strong>Crono:</strong> Cámara lenta</span>
+        <span>🛡️ <strong>Fase:</strong> Atraviesa pilares</span>
+        <span>🧲 <strong>Imán:</strong> Atrae núcleos</span>
+      </div>
+
+      <div class="menu-footer">
+        <button id="btn-play-current" class="btn-primary">JUGAR NIVEL 1</button>
+        <button id="btn-endless" class="btn-endless hidden">♾️ MODO INFINITO</button>
+        <button id="btn-reset-progress" class="btn-ghost">Reiniciar progreso</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pantalla de Pausa -->
+  <section id="overlay-pause" class="overlay hidden">
+    <div class="panel panel-compact">
+      <h2>JUEGO EN PAUSA</h2>
+      <p class="subtitle">Presiona <strong>P</strong> o el botón para continuar.</p>
+      <div class="menu-footer">
+        <button id="btn-resume" class="btn-primary">CONTINUAR</button>
+        <button id="btn-pause-menu" class="btn-ghost">Menú de niveles</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pantalla de Nivel Completado / Game Over -->
+  <section id="overlay-modal" class="overlay hidden">
+    <div class="panel panel-compact">
+      <h2 id="modal-title">¡SECTOR COMPLETADO!</h2>
+      <p id="modal-desc">Has recolectado todos los núcleos de energía.</p>
+      <div class="modal-stats">
+        <div><span>Puntuación:</span> <strong id="modal-score">0</strong></div>
+      </div>
+      <div class="menu-footer">
+        <button id="btn-modal-action" class="btn-primary">SIGUIENTE NIVEL</button>
+        <button id="btn-modal-menu" class="btn-ghost">Menú de niveles</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Controles Táctiles (Móvil) -->
+  <div id="touch-controls" class="hidden">
+    <button class="dpad up" data-dir="UP">▲</button>
+    <button class="dpad left" data-dir="LEFT">◀</button>
+    <button class="dpad down" data-dir="DOWN">▼</button>
+    <button class="dpad right" data-dir="RIGHT">▶</button>
+  </div>
+
+  <!-- Motor Three.js desde CDN + Módulos del juego -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
